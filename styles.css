@@ -1,0 +1,157 @@
+:root {
+  --blue: #004b7c;
+  --blue-dark: #003559;
+  --gold: #FFD700;
+  --bg: #f5f2e9;
+  --surface: #FFFFFF;
+  --text: #182228;
+  --muted: #4A5A64;
+  --error: #B43B2A;
+  --border: rgba(0, 75, 124, 0.18);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", Roboto, sans-serif;
+  overflow: hidden;
+  user-select: none;
+}
+
+.kiosk-header--compact {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 76px;
+}
+
+.mosque-logo--corner {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  height: 224px;
+  width: auto;
+  object-fit: contain;
+  filter: drop-shadow(0 3px 8px rgba(0, 75, 124, 0.12));
+}
+
+.brand-text {
+  text-align: center;
+}
+
+.kiosk {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 36px 48px 28px;
+  gap: 24px;
+}
+
+.kiosk-header {
+  text-align: center;
+}
+
+.bismillah {
+  margin: 0 0 6px;
+  font-size: clamp(1.3rem, 2.4vw, 2rem);
+  color: var(--blue);
+}
+
+.mosque-name {
+  margin: 0;
+  font-size: clamp(1.8rem, 3.6vw, 2.9rem);
+  font-weight: 700;
+  color: var(--blue);
+  letter-spacing: -0.02em;
+}
+
+.subtitle {
+  margin: 8px 0 0;
+  font-size: clamp(1.05rem, 1.8vw, 1.35rem);
+  color: var(--muted);
+}
+
+.bubbles-grid {
+  flex: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  align-items: center;
+  max-width: 1120px;
+  width: 100%;
+  margin: 0 auto;
+}
+
+.bubble {
+  aspect-ratio: 1 / 1;
+  max-height: 250px;
+  width: 100%;
+  justify-self: center;
+  border-radius: 999px;
+  background: var(--surface);
+  border: 3px solid var(--border);
+  box-shadow: 0 12px 30px rgba(0, 75, 124, 0.08);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  cursor: pointer;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+
+.bubble:active {
+  transform: scale(0.95);
+  border-color: var(--blue);
+  box-shadow: 0 6px 16px rgba(0, 75, 124, 0.18);
+}
+
+.bubble .amount {
+  font-size: clamp(2.3rem, 4.4vw, 3.6rem);
+  font-weight: 800;
+  color: var(--blue);
+  line-height: 1;
+}
+
+.bubble .label {
+  font-size: clamp(0.95rem, 1.4vw, 1.15rem);
+  font-weight: 600;
+  color: var(--muted);
+}
+
+.bubble--custom {
+  background: linear-gradient(180deg, #FFFDF0 0%, #FFF4B8 100%);
+  border-color: var(--gold);
+}
+
+.bubble--custom .amount {
+  font-size: clamp(1.7rem, 3vw, 2.4rem);
+  color: var(--blue-dark);
+}
+
+.kiosk-footer {
+  text-align: center;
+}
+
+.security-badge {
+  display: inline-block;
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: rgba(0, 75, 124, 0.08);
+  color: var(--blue-dark);
+  font-size: 0.95rem;
+  font-weight: 600;
+}
