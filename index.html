@@ -2,117 +2,119 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulation parcours — Mosquée Hamza</title>
-  <link rel="stylesheet" href="styles.css" />
-  <style>
-    .sim-panel { max-width: 720px; margin: 24px auto; padding: 28px; background: var(--surface); border-radius: 24px; border: 2px solid var(--border); text-align: center; }
-    .sim-amount { font-size: 3.2rem; font-weight: 800; color: var(--blue); margin: 12px 0; }
-    .sim-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 20px; }
-    .btn { padding: 14px 26px; border-radius: 999px; border: none; font-size: 1.1rem; font-weight: 700; cursor: pointer; }
-    .btn-primary { background: var(--blue); color: #fff; }
-    .btn-gold { background: var(--gold); color: var(--blue-dark); }
-    .btn-error { background: var(--error); color: #fff; }
-    .btn-ghost { background: transparent; border: 2px solid var(--border); color: var(--text); }
-    .keypad { display: grid; grid-template-columns: repeat(3, 76px); gap: 10px; justify-content: center; margin: 16px auto; }
-    .keypad button { height: 58px; border-radius: 16px; border: 1px solid var(--border); background: var(--bg); font-size: 1.3rem; font-weight: 700; color: var(--blue-dark); cursor: pointer; }
-    .hidden { display: none; }
-  </style>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Dons — Mosquée Hamza (Vienne)</title>
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
-  <main class="kiosk">
-    <header class="kiosk-header kiosk-header--compact">
-      <img src="logo-hamza.png" alt="Logo Mosquée Hamza — Vienne" class="mosque-logo mosque-logo--corner" />
-      <div class="brand-text">
-        <p class="bismillah" dir="rtl" lang="ar">بِسْمِ اللَّهِ الرَّحْمَنِ الرَّحِيمِ</p>
-        <h1 class="mosque-name">Mosquée Hamza — Vienne</h1>
-        <p class="subtitle">Soutenez votre mosquée par un don par carte</p>
+  <div class="kiosk">
+    <header class="top-bar">
+      <img src="logo-hamza.png" alt="Logo Mosquée Hamza" class="logo" />
+      <div class="titles">
+        <h1>Mosquée Hamza — Vienne</h1>
+        <p>Soutenez votre mosquée par un don par carte</p>
       </div>
     </header>
 
-    <section id="screen-home" class="bubbles-grid">
-      <button type="button" class="bubble" onclick="openConfirm(1)"><span class="amount">1 €</span><span class="label">Don</span></button>
-      <button type="button" class="bubble" onclick="openConfirm(5)"><span class="amount">5 €</span><span class="label">Don</span></button>
-      <button type="button" class="bubble" onclick="openConfirm(10)"><span class="amount">10 €</span><span class="label">Don</span></button>
-      <button type="button" class="bubble" onclick="openConfirm(20)"><span class="amount">20 €</span><span class="label">Don</span></button>
-      <button type="button" class="bubble bubble--custom" onclick="showScreen('screen-custom')"><span class="amount">Autre</span><span class="label">Montant libre</span></button>
-    </section>
-
-    <section id="screen-custom" class="sim-panel hidden">
-      <h2>Choisir un montant</h2>
-      <div class="sim-amount"><span id="custom-val">0</span> €</div>
-      <div class="keypad" id="keypad"></div>
-      <div class="sim-actions">
-        <button class="btn btn-ghost" onclick="showScreen('screen-home')">Retour</button>
-        <button class="btn btn-gold" onclick="submitCustom()">Continuer</button>
+    <section id="screen-home" class="screen">
+      <h2 class="section-title">Choisissez un montant</h2>
+      <div class="bubbles">
+        <button type="button" class="bubble" onclick="goConfirm(1)"><span class="val">1 €</span><span class="tag">Don</span></button>
+        <button type="button" class="bubble" onclick="goConfirm(5)"><span class="val">5 €</span><span class="tag">Don</span></button>
+        <button type="button" class="bubble" onclick="goConfirm(10)"><span class="val">10 €</span><span class="tag">Don</span></button>
+        <button type="button" class="bubble" onclick="goConfirm(20)"><span class="val">20 €</span><span class="tag">Don</span></button>
+        <button type="button" class="bubble bubble--custom" onclick="show('screen-custom')"><span class="val">Autre</span><span class="tag">Montant libre</span></button>
       </div>
     </section>
 
-    <section id="screen-confirm" class="sim-panel hidden">
-      <h2>Confirmer votre don</h2>
-      <div class="sim-amount"><span id="confirm-val">0</span> €</div>
-      <div class="sim-actions">
-        <button class="btn btn-ghost" onclick="showScreen('screen-home')">Retour</button>
-        <button class="btn btn-primary" onclick="startPayment()">Payer par carte</button>
+    <section id="screen-custom" class="screen hidden">
+      <div class="card">
+        <h2 class="section-title">Autre montant</h2>
+        <div class="big-amount"><span id="custom-val">0</span> €</div>
+        <div class="keypad" id="keypad"></div>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" onclick="show('screen-home')">Retour</button>
+          <button type="button" class="btn btn-gold" onclick="validateCustom()">Continuer</button>
+        </div>
       </div>
     </section>
 
-    <section id="screen-waiting" class="sim-panel hidden">
-      <h2>Présentez votre carte sur le lecteur</h2>
-      <div class="sim-amount"><span id="wait-val">0</span> €</div>
-      <div class="sim-actions">
-        <button class="btn btn-primary" onclick="finishPayment(true)">Simuler succès</button>
-        <button class="btn btn-error" onclick="finishPayment(false)">Simuler échec</button>
+    <section id="screen-confirm" class="screen hidden">
+      <div class="card">
+        <h2 class="section-title">Confirmer votre don</h2>
+        <div class="big-amount"><span id="confirm-val">0</span> €</div>
+        <div class="actions">
+          <button type="button" class="btn btn-ghost" onclick="show('screen-home')">Retour</button>
+          <button type="button" class="btn btn-primary" onclick="pay()">Payer par carte</button>
+        </div>
       </div>
     </section>
 
-    <section id="screen-success" class="sim-panel hidden">
-      <h2>BarakAllahu fik !</h2>
-      <p>Votre don de <strong id="ok-val">0</strong> € a bien été enregistré.</p>
-      <p class="subtitle">Retour automatique dans 5 secondes…</p>
-    </section>
-
-    <section id="screen-error" class="sim-panel hidden">
-      <h2>Le paiement n’a pas abouti</h2>
-      <p>Montant : <strong id="err-val">0</strong> €</p>
-      <div class="sim-actions">
-        <button class="btn btn-primary" onclick="startPayment()">Réessayer</button>
-        <button class="btn btn-ghost" onclick="showScreen('screen-home')">Changer de montant</button>
+    <section id="screen-waiting" class="screen hidden">
+      <div class="card">
+        <h2 class="section-title">Présentez votre carte sur le lecteur SumUp</h2>
+        <div class="big-amount"><span id="wait-val">0</span> €</div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" onclick="done(true)">Simuler succès</button>
+          <button type="button" class="btn btn-error" onclick="done(false)">Simuler échec</button>
+        </div>
       </div>
     </section>
-  </main>
+
+    <section id="screen-success" class="screen hidden">
+      <div class="card">
+        <h2 class="section-title">BarakAllahu fik !</h2>
+        <div class="big-amount"><span id="ok-val">0</span> €</div>
+        <p>Votre don a bien été enregistré. Retour automatique dans 5 secondes…</p>
+      </div>
+    </section>
+
+    <section id="screen-error" class="screen hidden">
+      <div class="card">
+        <h2 class="section-title">Le paiement n’a pas abouti</h2>
+        <div class="big-amount"><span id="err-val">0</span> €</div>
+        <div class="actions">
+          <button type="button" class="btn btn-primary" onclick="pay()">Réessayer</button>
+          <button type="button" class="btn btn-ghost" onclick="show('screen-home')">Changer de montant</button>
+        </div>
+      </div>
+    </section>
+
+    <footer>Paiement sécurisé sans contact · SumUp</footer>
+  </div>
 
   <script>
-    let currentAmount = 0, customBuffer = "", timer = null;
-    const screens = ["screen-home","screen-custom","screen-confirm","screen-waiting","screen-success","screen-error"];
-    const showScreen = (id) => { clearTimeout(timer); screens.forEach(s => document.getElementById(s).classList.toggle("hidden", s !== id)); };
-    const openConfirm = (amt) => { currentAmount = amt; document.getElementById("confirm-val").textContent = amt; showScreen("screen-confirm"); };
-    const submitCustom = () => { const amt = Number(customBuffer); if (amt > 0) openConfirm(amt); };
-    const startPayment = () => {
-      document.getElementById("wait-val").textContent = currentAmount;
+    let amount = 0, buf = "", timer = null;
+    const ids = ["screen-home","screen-custom","screen-confirm","screen-waiting","screen-success","screen-error"];
+    const show = (id) => { clearTimeout(timer); ids.forEach(s => document.getElementById(s).classList.toggle("hidden", s !== id)); };
+    const goConfirm = (v) => { amount = v; document.getElementById("confirm-val").textContent = v; show("screen-confirm"); };
+    const validateCustom = () => { const v = Number(buf); if (v > 0) goConfirm(v); };
+    const pay = () => {
+      document.getElementById("wait-val").textContent = amount;
       if (window.webkit?.messageHandlers?.sumup) {
-        window.webkit.messageHandlers.sumup.postMessage({ action: "pay", amount: currentAmount });
+        window.webkit.messageHandlers.sumup.postMessage({ action: "pay", amount });
       }
-      showScreen("screen-waiting");
+      show("screen-waiting");
     };
-    const finishPayment = (ok) => {
+    const done = (ok) => {
       if (ok) {
-        document.getElementById("ok-val").textContent = currentAmount;
-        showScreen("screen-success");
-        timer = setTimeout(() => { customBuffer = ""; document.getElementById("custom-val").textContent = "0"; showScreen("screen-home"); }, 5000);
+        document.getElementById("ok-val").textContent = amount;
+        show("screen-success");
+        timer = setTimeout(() => { buf = ""; document.getElementById("custom-val").textContent = "0"; show("screen-home"); }, 5000);
       } else {
-        document.getElementById("err-val").textContent = currentAmount;
-        showScreen("screen-error");
+        document.getElementById("err-val").textContent = amount;
+        show("screen-error");
       }
     };
     const kp = document.getElementById("keypad");
     ["1","2","3","4","5","6","7","8","9","C","0","⌫"].forEach(k => {
-      const b = document.createElement("button"); b.type = "button"; b.textContent = k;
+      const b = document.createElement("button");
+      b.type = "button"; b.textContent = k;
       b.onclick = () => {
-        if (k === "C") customBuffer = "";
-        else if (k === "⌫") customBuffer = customBuffer.slice(0, -1);
-        else if (customBuffer.length < 4) customBuffer += k;
-        document.getElementById("custom-val").textContent = customBuffer || "0";
+        if (k === "C") buf = "";
+        else if (k === "⌫") buf = buf.slice(0, -1);
+        else if (buf.length < 4) buf += k;
+        document.getElementById("custom-val").textContent = buf || "0";
       };
       kp.appendChild(b);
     });
